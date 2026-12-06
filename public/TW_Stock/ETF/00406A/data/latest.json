@@ -1,50 +1,166 @@
 {
-  "schema_version": "1.1.0",
-  "status": "template",
-  "etf": {"ticker":"00406A","name":"中信美國創新科技","market":"TW","currency":"TWD"},
+  "schema_version": "1.2.0",
+  "status": "partial",
+  "etf": {
+    "ticker": "00406A",
+    "name": "主動中信台灣收益",
+    "market": "TW",
+    "currency": "TWD"
+  },
   "report": {
-    "title":"00406A ETF 圖表型週報",
-    "period_start":null,
-    "period_end":null,
-    "data_as_of":null,
-    "generated_at":null,
-    "published_at":null,
-    "timezone":"Asia/Taipei",
-    "note":"目前為資料格式測試版；尚未填入已驗證的市場數據。"
+    "title": "00406A ETF 圖表型週報",
+    "period_start": "2026-11-30",
+    "period_end": "2026-12-04",
+    "data_as_of": "2026-12-04",
+    "generated_at": "2026-12-06T19:53:00+08:00",
+    "published_at": null,
+    "timezone": "Asia/Taipei",
+    "note": "本週報為歷史資料初版。行情與淨值已整理；選擇權完整曝險、基金實際權利金收入與完整持倉資料尚未取得，不能視為完整風險分析。"
   },
   "snapshot": {
-    "price":null,"price_as_of":null,
-    "nav":null,"nav_as_of":null,
-    "premium_discount_pct":null,
-    "weekly_return_pct":null,
-    "monthly_return_pct":null,
-    "total_return_since_inception_pct":null,
-    "latest_distribution_per_unit":null,
-    "aum_twd":null
+    "price": 6.99,
+    "price_as_of": "2026-12-04",
+    "nav": 6.97,
+    "nav_as_of": "2026-12-04",
+    "premium_discount_pct": 0.29,
+    "weekly_return_pct": -0.71,
+    "weekly_price_return_pct": -0.71,
+    "weekly_distribution_adjusted_simple_return_pct": 1.25,
+    "monthly_return_pct": null,
+    "total_return_since_inception_pct": null,
+    "latest_distribution_per_unit": 0.138,
+    "aum_twd": 193744000000
   },
   "performance": {
-    "price_nav_series":{"unit":"TWD","price":[],"nav":[]},
-    "total_return_series":{"unit":"%","series":[]},
-    "drawdown_series":{"unit":"%","series":[]}
+    "price_nav_series": {
+      "unit": "TWD",
+      "price": [
+        {"date":"2026-11-30","value":7.04},
+        {"date":"2026-12-01","value":7.24},
+        {"date":"2026-12-02","value":6.86},
+        {"date":"2026-12-03","value":7.21},
+        {"date":"2026-12-04","value":6.99}
+      ],
+      "nav": [
+        {"date":"2026-11-30","value":7.02},
+        {"date":"2026-12-01","value":7.18},
+        {"date":"2026-12-02","value":6.89},
+        {"date":"2026-12-03","value":7.22},
+        {"date":"2026-12-04","value":6.97}
+      ]
+    },
+    "daily_price_change_pct": [
+      {"date":"2026-11-30","value":6.34},
+      {"date":"2026-12-01","value":2.84},
+      {"date":"2026-12-02","value":-5.25},
+      {"date":"2026-12-03","value":5.10},
+      {"date":"2026-12-04","value":-3.05}
+    ],
+    "volume_lots": [
+      {"date":"2026-11-30","value":847500},
+      {"date":"2026-12-01","value":949790},
+      {"date":"2026-12-02","value":934550},
+      {"date":"2026-12-03","value":604730},
+      {"date":"2026-12-04","value":784050}
+    ],
+    "total_return_series": {
+      "unit": "%",
+      "series": [],
+      "note": "尚未取得可完整驗證的含息再投入日資料序列。"
+    },
+    "drawdown_series": {
+      "unit": "%",
+      "series": [],
+      "note": "目前僅有本週五個交易日，不足以計算有意義的歷史最大回撤。"
+    }
   },
   "distribution": {
-    "latest_per_unit":null,"series":[],"source_composition":[],
-    "option_premium_income_twd":null,"option_net_pnl_twd":null,"notes":[]
+    "latest_per_unit": 0.138,
+    "ex_dividend_date": "2026-12-02",
+    "record_date": "2026-12-08",
+    "payment_date": "2026-12-29",
+    "series": [
+      {"ex_dividend_date":"2026-07-31","amount_per_unit":0.128},
+      {"ex_dividend_date":"2026-09-02","amount_per_unit":0.138},
+      {"ex_dividend_date":"2026-10-05","amount_per_unit":0.138},
+      {"ex_dividend_date":"2026-11-03","amount_per_unit":0.138},
+      {"ex_dividend_date":"2026-12-02","amount_per_unit":0.138}
+    ],
+    "source_composition": [],
+    "option_premium_income_twd": null,
+    "option_net_pnl_twd": null,
+    "notes": [
+      "本週 2026-12-02 除息，每單位配息 0.138 元。",
+      "簡化配息調整報酬以 (期末市價 + 本週每單位配息) / 期初市價 - 1 計算，約 +1.25%；不等同正式含息再投入總報酬。",
+      "公告配息來源比例、實際收到的選擇權權利金及選擇權淨損益為不同概念，尚待基金正式資料補齊。"
+    ]
   },
   "options": {
-    "delta_adjusted_notional_twd":null,"exposure_limit_pct":null,
-    "exposure_pct_of_nav":null,"as_of":null,"by_underlying":[],"by_expiry":[],
-    "data_definition":"曝險應使用 Delta 調整後名目價值；不可用口數或未調整名目本金直接替代。"
+    "delta_adjusted_notional_twd": null,
+    "exposure_limit_pct": null,
+    "exposure_pct_of_nav": null,
+    "as_of": null,
+    "by_underlying": [],
+    "by_expiry": [],
+    "data_definition": "曝險應使用 Delta 調整後名目價值；不可用口數或未調整名目本金直接替代。"
   },
-  "holdings":{"as_of":null,"top10":[],"sector_allocation":[]},
-  "data_quality":{"missing_fields":[],"stale_fields":[],"warnings":[]},
-  "sources":[{
-    "name":"資料來源名稱",
-    "url":null,
-    "data_type":"行情／淨值／配息／持倉／選擇權",
-    "source_published_at":null,
-    "retrieved_at":null,
-    "data_as_of":null,
-    "timezone":"Asia/Taipei"
-  }]
+  "holdings": {
+    "as_of": "2026-12-03",
+    "top10": [],
+    "sector_allocation": [],
+    "note": "有第三方持倉異動摘要，但尚未取得可核對的完整官方持倉檔，因此不填入前十大持股與產業權重。"
+  },
+  "data_quality": {
+    "missing_fields": [
+      "含息再投入完整日資料",
+      "選擇權 Delta 調整後名目曝險",
+      "選擇權實際權利金收入與淨損益",
+      "完整持倉與產業配置",
+      "本週正式基金規模基準日"
+    ],
+    "stale_fields": [],
+    "warnings": [
+      "週報為部分資料版，不能將空白欄位解讀為零。",
+      "週報期間價格報酬 -0.71%；若把 12/2 除息 0.138 元納入簡化調整，約 +1.25%，兩者計算口徑不同。",
+      "資產規模約 1,937.44 億元為第三方頁面顯示值，尚未核對其精確統計基準日。"
+    ]
+  },
+  "sources": [
+    {
+      "name": "臺灣證券交易所 ETF e添富 配息清單",
+      "url": "https://www.twse.com.tw/zh/ETFortune/dividendList?endDate=2026&startDate=2026&stkNo=00406A",
+      "data_type": "配息與除息日期",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-06T19:53:00+08:00",
+      "data_as_of": "2026-12-02",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "MoneyDJ ETF 淨值及折溢價",
+      "url": "https://www.moneydj.com/etf/x/basic/basic0003.xdjhtm?etfid=00406A.TW",
+      "data_type": "每日市價、淨值、折溢價",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-06T19:53:00+08:00",
+      "data_as_of": "2026-12-04",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "Investing.com 歷史行情",
+      "url": "https://hk.investing.com/etfs/00406a-historical-data",
+      "data_type": "每日開高低收與成交量",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-06T19:53:00+08:00",
+      "data_as_of": "2026-12-04",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "口袋證券 ETF 資訊",
+      "url": "https://www.pocket.tw/main/etf-zone/00406A?market=tw",
+      "data_type": "折溢價與資產規模參考",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-06T19:53:00+08:00",
+      "data_as_of": "2026-12-04",
+      "timezone": "Asia/Taipei"
+    }
+  ]
 }
