@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="00406A ETF 圖表型週報。資料欄位與來源透明揭露。">
+<title>00406A ETF｜圖表型週報</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#687386;--line:#e5e9f0;--blue:#3867d6;--green:#15966a;--orange:#d58a24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 64px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.08em;font-size:12px}.muted{color:var(--muted)}h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:6px 0}h2{font-size:20px;margin:0 0 14px}
+.pill{display:inline-block;border:1px solid #f0d8ae;background:#fff8e9;color:#8a5b15;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #17203308}
+.kpi .label{font-size:12px;color:var(--muted)}.kpi .value{font-size:25px;font-weight:750;margin-top:6px}.kpi .unit{font-size:12px;color:var(--muted);font-weight:500}
+section{margin-top:18px}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart{height:220px;border:1px dashed #cbd3df;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px;background:linear-gradient(180deg,#fbfcfe,#f7f9fc)}
+.chart strong{display:block;color:#344158;font-size:15px;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.notice{border-left:4px solid var(--orange);background:#fff9ef;padding:13px 15px;border-radius:8px;color:#72501e}
+footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--blue);text-decoration:none;margin-right:16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div><div class="eyebrow">TAIWAN ETF RESEARCH · WEEKLY</div><h1>00406A 圖表型週報</h1><div class="muted">中信美國創新科技 ETF｜報告資料入口</div></div>
+ <div><span class="pill" id="status">資料格式測試版｜尚未載入行情</span></div>
+</header>
+<div class="notice" style="margin-top:18px">目前是報告版型與資料介面測試。尚未填入經驗證的市場數據；圖表不會以假資料補線，待資料接通後才會呈現真實走勢。</div>
+<div class="grid">
+ <div class="card kpi"><div class="label">最新市價</div><div class="value" id="price">—</div><div class="unit">TWD</div></div>
+ <div class="card kpi"><div class="label">最新淨值</div><div class="value" id="nav">—</div><div class="unit">TWD</div></div>
+ <div class="card kpi"><div class="label">折溢價</div><div class="value" id="premium">—</div><div class="unit">%</div></div>
+ <div class="card kpi"><div class="label">本週報酬</div><div class="value" id="weekly">—</div><div class="unit">%</div></div>
+ <div class="card kpi"><div class="label">近一月報酬</div><div class="value" id="monthly">—</div><div class="unit">%</div></div>
+ <div class="card kpi"><div class="label">成立以來含息報酬</div><div class="value" id="total">—</div><div class="unit">%</div></div>
+ <div class="card kpi"><div class="label">最新每單位配息</div><div class="value" id="distribution">—</div><div class="unit">TWD</div></div>
+ <div class="card kpi"><div class="label">資產規模</div><div class="value" id="aum">—</div><div class="unit">TWD</div></div>
+</div>
+<section class="card">
+ <h2>01｜績效與價格走勢</h2>
+ <div class="charts">
+  <div class="chart"><div><strong>市價 vs. 淨值</strong>等待歷史序列資料</div></div>
+  <div class="chart"><div><strong>含息總報酬</strong>等待可核對的還原報酬序列</div></div>
+  <div class="chart"><div><strong>歷史回撤</strong>等待完整淨值／報酬序列</div></div>
+  <div class="chart"><div><strong>相對基準比較</strong>等待基準指數與同期間資料</div></div>
+ </div>
+</section>
+<section class="card">
+ <h2>02｜配息結構</h2>
+ <div class="charts">
+  <div class="chart"><div><strong>歷次每單位配息</strong>等待配息紀錄</div></div>
+  <div class="chart"><div><strong>公告配息來源組成</strong>等待各期公告明細</div></div>
+ </div>
+ <p class="muted">公告配息來源比例與基金實際收到的選擇權權利金收入是不同概念，報告會分開呈現；選擇權淨損益亦獨立列示。</p>
+</section>
+<section class="card">
+ <h2>03｜選擇權策略與風險曝險</h2>
+ <div class="charts">
+  <div class="chart"><div><strong>Delta 調整後名目曝險</strong>等待可驗證的曝險資料</div></div>
+  <div class="chart"><div><strong>標的／到期月份分布</strong>等待部位明細</div></div>
+ </div>
+ <p class="muted">曝險以 Delta 調整後名目價值為主，不以口數或未調整名目本金代替。</p>
+</section>
+<section class="card">
+ <h2>04｜持倉與資產配置</h2>
+ <div class="charts">
+  <div class="chart"><div><strong>前十大持股</strong>等待最新持倉快照</div></div>
+  <div class="chart"><div><strong>產業配置</strong>等待產業分類資料</div></div>
+ </div>
+</section>
+<section class="card">
+ <h2>05｜數據核對與資料品質</h2>
+ <table><thead><tr><th>欄位</th><th>目前狀態</th><th>說明</th></tr></thead><tbody>
+ <tr><td>行情／淨值</td><td>待接通</td><td>需標註交易日與發布時間</td></tr>
+ <tr><td>含息報酬</td><td>待接通</td><td>需說明配息再投入假設</td></tr>
+ <tr><td>配息來源</td><td>待接通</td><td>以各期正式公告為準</td></tr>
+ <tr><td>選擇權曝險</td><td>待接通</td><td>需揭露 Delta 與名目價值定義</td></tr>
+ <tr><td>持倉資料</td><td>待接通</td><td>需標示資料基準日</td></tr>
+ </tbody></table>
+</section>
+<section class="card">
+ <h2>06｜本週觀察與風險摘要</h2>
+ <p class="muted">待完成資料接通後，僅整理有來源支持的變化、可能原因及後續觀察重點；推論會與已確認事實分開標示。</p>
+</section>
+<footer class="links">
+ <a href="./data/latest.json">機器讀取：latest.json</a>
+ <a href="https://github.com/gasol36ai-dev/gasol36ai-dev.github.io/tree/main/public/TW_Stock/ETF/00406A">GitHub 資料目錄</a>
+ <div style="margin-top:12px">資料時區：Asia/Taipei｜報告用途：研究紀錄，不構成投資建議。</div>
+ <div id="updated">資料更新時間：尚未提供</div>
+</footer>
+</main>
+<script>
+(async()=>{
+ try{
+  const r=await fetch('./data/latest.json',{cache:'no-store'});
+  if(!r.ok) throw new Error('JSON unavailable');
+  const d=await r.json();
+  const fmt=(v,n=2)=>v===null||v===undefined?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:n,maximumFractionDigits:n});
+  const fields={price:d.snapshot?.price,nav:d.snapshot?.nav,premium:d.snapshot?.premium_discount_pct,weekly:d.snapshot?.weekly_return_pct,monthly:d.snapshot?.monthly_return_pct,total:d.snapshot?.total_return_since_inception_pct,distribution:d.snapshot?.latest_distribution_per_unit,aum:d.snapshot?.aum_twd};
+  for(const [id,v] of Object.entries(fields)) document.getElementById(id).textContent=fmt(v);
+  const report=d.report||{};
+  if(report.published_at){document.getElementById('updated').textContent='報告發布時間：'+report.published_at;}
+  if(d.status==='published'){document.getElementById('status').textContent='已發布資料';}
+ }catch(e){document.getElementById('status').textContent='資料讀取失敗';}
+})();
+</script>
+</body>
+</html>
