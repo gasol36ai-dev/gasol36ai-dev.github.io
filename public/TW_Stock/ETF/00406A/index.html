@@ -26,10 +26,10 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
 <body>
 <main>
 <header class="top">
- <div><div class="eyebrow">TAIWAN ETF RESEARCH · WEEKLY</div><h1>00406A 圖表型週報</h1><div class="muted">中信美國創新科技 ETF｜報告資料入口</div></div>
- <div><span class="pill" id="status">資料格式測試版｜尚未載入行情</span></div>
+ <div><div class="eyebrow">TAIWAN ETF RESEARCH · WEEKLY</div><h1>00406A 圖表型週報</h1><div class="muted">主動中信台灣收益 ETF｜2026/11/30–12/04 週報</div></div>
+ <div><span class="pill" id="status">部分資料版｜行情已載入</span></div>
 </header>
-<div class="notice" style="margin-top:18px">目前是報告版型與資料介面測試。尚未填入經驗證的市場數據；圖表不會以假資料補線，待資料接通後才會呈現真實走勢。</div>
+<div class="notice" style="margin-top:18px">報告期間：2026/11/30–12/04｜資料截止：2026/12/04。市價、淨值、配息與成交量已載入；含息長期績效、選擇權曝險及完整持倉資料尚未取得，空白不代表數值為零。</div>
 <div class="grid">
  <div class="card kpi"><div class="label">最新市價</div><div class="value" id="price">—</div><div class="unit">TWD</div></div>
  <div class="card kpi"><div class="label">最新淨值</div><div class="value" id="nav">—</div><div class="unit">TWD</div></div>
@@ -43,16 +43,16 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
 <section class="card">
  <h2>01｜績效與價格走勢</h2>
  <div class="charts">
-  <div class="chart"><div><strong>市價 vs. 淨值</strong>等待歷史序列資料</div></div>
-  <div class="chart"><div><strong>含息總報酬</strong>等待可核對的還原報酬序列</div></div>
-  <div class="chart"><div><strong>歷史回撤</strong>等待完整淨值／報酬序列</div></div>
-  <div class="chart"><div><strong>相對基準比較</strong>等待基準指數與同期間資料</div></div>
+  <div class="chart" id="price-chart"><div><strong>市價 vs. 淨值</strong>載入資料中</div></div>
+  <div class="chart" id="return-chart"><div><strong>本週價格與配息調整</strong>載入資料中</div></div>
+  <div class="chart" id="volume-chart"><div><strong>每日成交量（張）</strong>載入資料中</div></div>
+  <div class="chart"><div><strong>本週每日漲跌幅</strong>載入資料中</div></div>
  </div>
 </section>
 <section class="card">
  <h2>02｜配息結構</h2>
  <div class="charts">
-  <div class="chart"><div><strong>歷次每單位配息</strong>等待配息紀錄</div></div>
+  <div class="chart" id="distribution-chart"><div><strong>歷次每單位配息</strong>載入資料中</div></div>
   <div class="chart"><div><strong>公告配息來源組成</strong>等待各期公告明細</div></div>
  </div>
  <p class="muted">公告配息來源比例與基金實際收到的選擇權權利金收入是不同概念，報告會分開呈現；選擇權淨損益亦獨立列示。</p>
@@ -75,16 +75,16 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
 <section class="card">
  <h2>05｜數據核對與資料品質</h2>
  <table><thead><tr><th>欄位</th><th>目前狀態</th><th>說明</th></tr></thead><tbody>
- <tr><td>行情／淨值</td><td>待接通</td><td>需標註交易日與發布時間</td></tr>
+ <tr><td>行情／淨值</td><td>已載入</td><td>截至 2026/12/04</td></tr>
  <tr><td>含息報酬</td><td>待接通</td><td>需說明配息再投入假設</td></tr>
- <tr><td>配息來源</td><td>待接通</td><td>以各期正式公告為準</td></tr>
- <tr><td>選擇權曝險</td><td>待接通</td><td>需揭露 Delta 與名目價值定義</td></tr>
- <tr><td>持倉資料</td><td>待接通</td><td>需標示資料基準日</td></tr>
+ <tr><td>配息紀錄</td><td>已載入</td><td>12/02 除息，每單位 0.138 元；來源組成仍待補</td></tr>
+ <tr><td>選擇權曝險</td><td>缺資料</td><td>尚無可驗證的 Delta 調整後名目曝險</td></tr>
+ <tr><td>持倉資料</td><td>部分缺漏</td><td>尚未取得可核對的完整官方持倉檔</td></tr>
  </tbody></table>
 </section>
 <section class="card">
  <h2>06｜本週觀察與風險摘要</h2>
- <p class="muted">待完成資料接通後，僅整理有來源支持的變化、可能原因及後續觀察重點；推論會與已確認事實分開標示。</p>
+ <p>本週市價由 7.04 元收至 6.99 元，價格報酬約 -0.71%。期間 12/02 除息 0.138 元，若以期末市價加回本週現金配息作簡化調整，報酬約 +1.25%；此數字不等同正式配息再投入總報酬。</p><p class="muted">本週波動明顯：12/01 上漲 2.84%，12/02 下跌 5.25%，12/03 上漲 5.10%，12/04 下跌 3.05%。這是價格走勢描述，不代表已確認波動原因。</p>
 </section>
 <footer class="links">
  <a href="./data/latest.json">機器讀取：latest.json</a>
@@ -103,6 +103,38 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
   const fmt=(v,n=2)=>v===null||v===undefined?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:n,maximumFractionDigits:n});
   const fields={price:d.snapshot?.price,nav:d.snapshot?.nav,premium:d.snapshot?.premium_discount_pct,weekly:d.snapshot?.weekly_return_pct,monthly:d.snapshot?.monthly_return_pct,total:d.snapshot?.total_return_since_inception_pct,distribution:d.snapshot?.latest_distribution_per_unit,aum:d.snapshot?.aum_twd};
   for(const [id,v] of Object.entries(fields)) document.getElementById(id).textContent=fmt(v);
+
+  const chartSvg=(el, title, labels, series, suffix='')=>{
+   if(!el||!labels.length)return;
+   const W=520,H=190,L=42,R=12,T=26,B=34, iw=W-L-R, ih=H-T-B;
+   const vals=series.flatMap(s=>s.values).filter(v=>Number.isFinite(v));
+   if(!vals.length){el.innerHTML='<div><strong>'+title+'</strong>目前無可用資料</div>';return;}
+   let min=Math.min(...vals),max=Math.max(...vals); if(min===max){min-=1;max+=1;}
+   const x=i=>L+(labels.length===1?iw/2:i*iw/(labels.length-1));
+   const y=v=>T+(max-v)*ih/(max-min);
+   let svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="100%" role="img" aria-label="'+title+'">';
+   for(let k=0;k<4;k++){const yy=T+k*ih/3;const vv=max-k*(max-min)/3;svg+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#dfe5ee"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="#687386">'+vv.toFixed(2)+'</text>';}
+   series.forEach(s=>{const pts=s.values.map((v,i)=>x(i)+','+y(v)).join(' ');svg+='<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';s.values.forEach((v,i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+s.color+'"/>');});
+   labels.forEach((v,i)=>svg+='<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#687386">'+v.slice(5)+'</text>');
+   svg+='<text x="'+L+'" y="14" font-size="11" fill="#687386">'+title+' '+suffix+'</text></svg>';
+   el.innerHTML=svg;
+  };
+  const p=d.performance||{}, ps=p.price_nav_series||{};
+  chartSvg(document.getElementById('price-chart'),'市價／淨值', (ps.price||[]).map(x=>x.date),[
+   {values:(ps.price||[]).map(x=>x.value),color:'#3867d6'},
+   {values:(ps.nav||[]).map(x=>x.value),color:'#15966a'}
+  ],'元');
+  const dr=d.distribution||{};
+  const rEl=document.getElementById('return-chart');
+  if(rEl){rEl.innerHTML='<div><strong>本週報酬口徑</strong><div style="font-size:26px;font-weight:750;color:#b34a42">價格 -0.71%</div><div>含本週現金配息簡化調整 +1.25%</div><small>不等同正式含息再投入總報酬</small></div>';}
+  const vol=p.volume_lots||[];
+  const vEl=document.getElementById('volume-chart');
+  if(vEl&&vol.length){const maxV=Math.max(...vol.map(x=>x.value));vEl.innerHTML='<div style="width:100%"><strong>每日成交量（張）</strong><div style="display:flex;align-items:end;gap:10px;height:140px;padding:8px 4px">'+vol.map(x=>'<div style="flex:1;text-align:center"><div style="background:#6b8edc;height:'+Math.round(x.value/maxV*105)+'px;border-radius:5px 5px 0 0"></div><small>'+x.date.slice(5)+'</small><div style="font-size:10px">'+Math.round(x.value/1000)+'k</div></div>').join('')+'</div></div>';}
+  const daily=p.daily_price_change_pct||[];
+  const dEl=document.querySelectorAll('.charts .chart')[3];
+  if(dEl&&daily.length){dEl.innerHTML='<div style="width:100%"><strong>每日價格漲跌幅（%）</strong>'+daily.map(x=>'<div style="display:grid;grid-template-columns:48px 1fr 58px;gap:8px;align-items:center;margin:8px 0;font-size:12px"><span>'+x.date.slice(5)+'</span><div style="background:#e8edf5;border-radius:6px;height:12px;overflow:hidden"><div style="height:12px;width:'+Math.min(100,Math.abs(x.value)/6.5*100)+'%;background:'+(x.value>=0?'#15966a':'#c65b55')+'"></div></div><b>'+x.value.toFixed(2)+'%</b></div>').join('')+'</div>';}
+  const distEl=document.getElementById('distribution-chart');
+  if(distEl&&dr.series?.length){const mx=Math.max(...dr.series.map(x=>x.amount_per_unit));distEl.innerHTML='<div style="width:100%"><strong>歷次每單位配息（元）</strong>'+dr.series.map(x=>'<div style="display:grid;grid-template-columns:82px 1fr 48px;gap:8px;align-items:center;margin:8px 0;font-size:12px"><span>'+x.ex_dividend_date.slice(5)+'</span><div style="background:#e8edf5;border-radius:6px;height:12px;overflow:hidden"><div style="height:12px;width:'+(x.amount_per_unit/mx*100)+'%;background:#d58a24"></div></div><b>'+x.amount_per_unit.toFixed(3)+'</b></div>').join('')+'</div>';}
   const report=d.report||{};
   const stamp=v=>v?new Date(v).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'尚未提供';
   document.getElementById('updated').textContent='資料基準日：'+stamp(report.data_as_of)+'｜報告產生：'+stamp(report.generated_at)+'｜發布：'+stamp(report.published_at);
