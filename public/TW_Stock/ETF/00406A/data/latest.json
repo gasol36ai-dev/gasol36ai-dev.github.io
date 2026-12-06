@@ -1,70 +1,50 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "status": "template",
-  "etf": {
-    "ticker": "00406A",
-    "name": "中信美國創新科技",
-    "market": "TW",
-    "currency": "TWD"
-  },
+  "etf": {"ticker":"00406A","name":"中信美國創新科技","market":"TW","currency":"TWD"},
   "report": {
-    "title": "00406A ETF 圖表型週報",
-    "period_start": null,
-    "period_end": null,
-    "published_at": null,
-    "timezone": "Asia/Taipei",
-    "note": "目前為資料格式測試版；所有數值欄位尚未填入，不代表最新市場數據。"
+    "title":"00406A ETF 圖表型週報",
+    "period_start":null,
+    "period_end":null,
+    "data_as_of":null,
+    "generated_at":null,
+    "published_at":null,
+    "timezone":"Asia/Taipei",
+    "note":"目前為資料格式測試版；尚未填入已驗證的市場數據。"
   },
   "snapshot": {
-    "price": null,
-    "nav": null,
-    "premium_discount_pct": null,
-    "weekly_return_pct": null,
-    "monthly_return_pct": null,
-    "total_return_since_inception_pct": null,
-    "latest_distribution_per_unit": null,
-    "aum_twd": null
+    "price":null,"price_as_of":null,
+    "nav":null,"nav_as_of":null,
+    "premium_discount_pct":null,
+    "weekly_return_pct":null,
+    "monthly_return_pct":null,
+    "total_return_since_inception_pct":null,
+    "latest_distribution_per_unit":null,
+    "aum_twd":null
   },
   "performance": {
-    "price_nav_series": {
-      "unit": "TWD",
-      "price": [],
-      "nav": []
-    },
-    "total_return_series": {
-      "unit": "%",
-      "series": []
-    },
-    "drawdown_series": {
-      "unit": "%",
-      "series": []
-    }
+    "price_nav_series":{"unit":"TWD","price":[],"nav":[]},
+    "total_return_series":{"unit":"%","series":[]},
+    "drawdown_series":{"unit":"%","series":[]}
   },
   "distribution": {
-    "latest_per_unit": null,
-    "series": [],
-    "source_composition": [],
-    "option_premium_income_twd": null,
-    "option_net_pnl_twd": null,
-    "notes": []
+    "latest_per_unit":null,"series":[],"source_composition":[],
+    "option_premium_income_twd":null,"option_net_pnl_twd":null,"notes":[]
   },
   "options": {
-    "delta_adjusted_notional_twd": null,
-    "exposure_limit_pct": null,
-    "exposure_pct_of_nav": null,
-    "by_underlying": [],
-    "by_expiry": [],
-    "data_definition": "曝險應使用 Delta 調整後名目價值；不可用口數或未調整名目本金直接替代。"
+    "delta_adjusted_notional_twd":null,"exposure_limit_pct":null,
+    "exposure_pct_of_nav":null,"as_of":null,"by_underlying":[],"by_expiry":[],
+    "data_definition":"曝險應使用 Delta 調整後名目價值；不可用口數或未調整名目本金直接替代。"
   },
-  "holdings": {
-    "as_of": null,
-    "top10": [],
-    "sector_allocation": []
-  },
-  "data_quality": {
-    "missing_fields": [],
-    "stale_fields": [],
-    "warnings": []
-  },
-  "sources": []
+  "holdings":{"as_of":null,"top10":[],"sector_allocation":[]},
+  "data_quality":{"missing_fields":[],"stale_fields":[],"warnings":[]},
+  "sources":[{
+    "name":"資料來源名稱",
+    "url":null,
+    "data_type":"行情／淨值／配息／持倉／選擇權",
+    "source_published_at":null,
+    "retrieved_at":null,
+    "data_as_of":null,
+    "timezone":"Asia/Taipei"
+  }]
 }
