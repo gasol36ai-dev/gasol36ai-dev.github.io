@@ -90,7 +90,8 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
  <a href="./data/latest.json">機器讀取：latest.json</a>
  <a href="https://github.com/gasol36ai-dev/gasol36ai-dev.github.io/tree/main/public/TW_Stock/ETF/00406A">GitHub 資料目錄</a>
  <div style="margin-top:12px">資料時區：Asia/Taipei｜報告用途：研究紀錄，不構成投資建議。</div>
- <div id="updated">資料更新時間：尚未提供</div>
+ <div id="updated">資料基準日：尚未提供</div>
+ <div id="source-times">來源更新時間：尚未提供</div>
 </footer>
 </main>
 <script>
@@ -103,7 +104,10 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
   const fields={price:d.snapshot?.price,nav:d.snapshot?.nav,premium:d.snapshot?.premium_discount_pct,weekly:d.snapshot?.weekly_return_pct,monthly:d.snapshot?.monthly_return_pct,total:d.snapshot?.total_return_since_inception_pct,distribution:d.snapshot?.latest_distribution_per_unit,aum:d.snapshot?.aum_twd};
   for(const [id,v] of Object.entries(fields)) document.getElementById(id).textContent=fmt(v);
   const report=d.report||{};
-  if(report.published_at){document.getElementById('updated').textContent='報告發布時間：'+report.published_at;}
+  const stamp=v=>v?new Date(v).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'尚未提供';
+  document.getElementById('updated').textContent='資料基準日：'+stamp(report.data_as_of)+'｜報告產生：'+stamp(report.generated_at)+'｜發布：'+stamp(report.published_at);
+  const src=(d.sources||[]).map(x=>x.name+'：資料日期 '+stamp(x.data_as_of)+'；來源發布 '+stamp(x.source_published_at)+'；抓取 '+stamp(x.retrieved_at));
+  document.getElementById('source-times').textContent=src.length?'來源時間：'+src.join('；'):'來源更新時間：尚未提供';
   if(d.status==='published'){document.getElementById('status').textContent='已發布資料';}
  }catch(e){document.getElementById('status').textContent='資料讀取失敗';}
 })();
