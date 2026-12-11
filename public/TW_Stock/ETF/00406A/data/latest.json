@@ -10,69 +10,163 @@
   "report": {
     "title": "00406A ETF 每日投資策略報告",
     "period_start": "2026-12-04",
-    "period_end": "2026-12-09",
-    "data_as_of": "2026-12-09",
-    "generated_at": "2026-12-10T08:34:35+08:00",
+    "period_end": "2026-12-10",
+    "data_as_of": "2026-12-10",
+    "generated_at": "2026-12-11T08:23:47+08:00",
     "published_at": null,
     "timezone": "Asia/Taipei",
-    "note": "交易日資料已更新至 2026-12-09。操作結論：空手者暫不建立第一筆部位，先等待價格止跌並重新站回 6.50 元；若連續兩個交易日收盤站穩 6.50 元且未跌破 6.37 元，可考慮以預定總部位的 1/3 試單；其後站回 6.70 元且短線趨勢轉強再分批，最後一批須待收復 6.97 元附近前波收盤區。若收盤跌破 6.37 元，取消進場計畫並重新評估。價位為依近期行情設定的觀察條件，不是保證支撐。"
+    "note": "資料更新至最近交易日 2026-12-10。空手策略：不追價，等待 6.60–6.70 區間收復並連續兩日守穩後，以預定部位 1/3 試單；再站回 6.97 且相對 0050 不再持續落後，才考慮後續分批。若收盤跌破近期低點 5.87，原策略失效，暫停進場。此為條件式風險控管情境，非保證支撐。"
   },
   "snapshot": {
-    "price": 6.42,
-    "price_as_of": "2026-12-09",
-    "nav": 6.43,
-    "nav_as_of": "2026-12-09",
-    "premium_discount_pct": -0.16,
-    "weekly_return_pct": -8.15,
-    "weekly_price_return_pct": -8.15,
-    "weekly_distribution_adjusted_simple_return_pct": -8.15,
+    "price": 6.56,
+    "price_as_of": "2026-12-10",
+    "nav": 6.54,
+    "nav_as_of": "2026-12-10",
+    "premium_discount_pct": 0.31,
+    "weekly_return_pct": -6.15,
+    "weekly_price_return_pct": -6.15,
+    "weekly_distribution_adjusted_simple_return_pct": -6.15,
     "monthly_return_pct": null,
     "total_return_since_inception_pct": null,
     "latest_distribution_per_unit": 0.138,
-    "aum_twd": null
+    "aum_twd": 183069760000
   },
   "performance": {
     "price_nav_series": {
       "unit": "TWD",
       "price": [
-        {"date":"2026-11-30","value":7.04},
-        {"date":"2026-12-01","value":7.24},
-        {"date":"2026-12-02","value":6.86},
-        {"date":"2026-12-03","value":7.21},
-        {"date":"2026-12-04","value":6.99},
-        {"date":"2026-12-08","value":6.51},
-        {"date":"2026-12-09","value":6.42}
+        {
+          "date": "2026-11-30",
+          "value": 7.04
+        },
+        {
+          "date": "2026-12-01",
+          "value": 7.24
+        },
+        {
+          "date": "2026-12-02",
+          "value": 6.86
+        },
+        {
+          "date": "2026-12-03",
+          "value": 7.21
+        },
+        {
+          "date": "2026-12-04",
+          "value": 6.99
+        },
+        {
+          "date": "2026-12-08",
+          "value": 6.51
+        },
+        {
+          "date": "2026-12-09",
+          "value": 6.42
+        },
+        {
+          "date": "2026-12-10",
+          "value": 6.56
+        }
       ],
       "nav": [
-        {"date":"2026-11-30","value":7.02},
-        {"date":"2026-12-01","value":7.18},
-        {"date":"2026-12-02","value":6.89},
-        {"date":"2026-12-03","value":7.22},
-        {"date":"2026-12-04","value":6.97},
-        {"date":"2026-12-08","value":6.50},
-        {"date":"2026-12-09","value":6.43}
+        {
+          "date": "2026-11-30",
+          "value": 7.02
+        },
+        {
+          "date": "2026-12-01",
+          "value": 7.18
+        },
+        {
+          "date": "2026-12-02",
+          "value": 6.89
+        },
+        {
+          "date": "2026-12-03",
+          "value": 7.22
+        },
+        {
+          "date": "2026-12-04",
+          "value": 6.97
+        },
+        {
+          "date": "2026-12-08",
+          "value": 6.5
+        },
+        {
+          "date": "2026-12-09",
+          "value": 6.43
+        },
+        {
+          "date": "2026-12-10",
+          "value": 6.54
+        }
       ]
     },
     "daily_price_change_pct": [
-      {"date":"2026-11-30","value":6.34},
-      {"date":"2026-12-01","value":2.84},
-      {"date":"2026-12-02","value":-5.25},
-      {"date":"2026-12-03","value":5.10},
-      {"date":"2026-12-04","value":-3.05},
-      {"date":"2026-12-09","value":-1.38}
+      {
+        "date": "2026-11-30",
+        "value": 6.34
+      },
+      {
+        "date": "2026-12-01",
+        "value": 2.84
+      },
+      {
+        "date": "2026-12-02",
+        "value": -5.25
+      },
+      {
+        "date": "2026-12-03",
+        "value": 5.1
+      },
+      {
+        "date": "2026-12-04",
+        "value": -3.05
+      },
+      {
+        "date": "2026-12-09",
+        "value": -1.38
+      },
+      {
+        "date": "2026-12-10",
+        "value": 2.18
+      }
     ],
     "volume_lots": [
-      {"date":"2026-11-30","value":847500},
-      {"date":"2026-12-01","value":949790},
-      {"date":"2026-12-02","value":934550},
-      {"date":"2026-12-03","value":604730},
-      {"date":"2026-12-04","value":784050},
-      {"date":"2026-12-09","value":528922}
+      {
+        "date": "2026-11-30",
+        "value": 847500
+      },
+      {
+        "date": "2026-12-01",
+        "value": 949790
+      },
+      {
+        "date": "2026-12-02",
+        "value": 934550
+      },
+      {
+        "date": "2026-12-03",
+        "value": 604730
+      },
+      {
+        "date": "2026-12-04",
+        "value": 784050
+      },
+      {
+        "date": "2026-12-09",
+        "value": 528922
+      },
+      {
+        "date": "2026-12-10",
+        "value": 486433
+      }
     ],
     "total_return_series": {
       "unit": "%",
       "series": [],
-      "note": "尚未取得可完整驗證的含息再投入日資料序列。12/04 至 12/09 期間沒有新的除息事件，故以價格報酬 -8.15% 作為該段簡化報酬；不代表長期總報酬。"
+      "note": "2026-12-04 至 2026-12-10 無新增除息事件；以市價 6.99 至 6.56 計算價格報酬約 -6.15%，簡化現金配息調整報酬同為 -6.15%。不含再投資、費用及稅負，非正式總報酬。同期 0050 市價 96.40 至 91.10，約 -5.50%，00406A 落後約 0.65 個百分點。"
     },
     "drawdown_series": {
       "unit": "%",
@@ -86,11 +180,26 @@
     "record_date": "2026-12-08",
     "payment_date": "2026-12-29",
     "series": [
-      {"ex_dividend_date":"2026-07-31","amount_per_unit":0.128},
-      {"ex_dividend_date":"2026-09-02","amount_per_unit":0.138},
-      {"ex_dividend_date":"2026-10-05","amount_per_unit":0.138},
-      {"ex_dividend_date":"2026-11-03","amount_per_unit":0.138},
-      {"ex_dividend_date":"2026-12-02","amount_per_unit":0.138}
+      {
+        "ex_dividend_date": "2026-07-31",
+        "amount_per_unit": 0.128
+      },
+      {
+        "ex_dividend_date": "2026-09-02",
+        "amount_per_unit": 0.138
+      },
+      {
+        "ex_dividend_date": "2026-10-05",
+        "amount_per_unit": 0.138
+      },
+      {
+        "ex_dividend_date": "2026-11-03",
+        "amount_per_unit": 0.138
+      },
+      {
+        "ex_dividend_date": "2026-12-02",
+        "amount_per_unit": 0.138
+      }
     ],
     "source_composition": [],
     "option_premium_income_twd": null,
@@ -98,7 +207,8 @@
     "notes": [
       "最近一期 2026-12-02 除息，每單位配息 0.138 元，預定 2026-12-29 發放。",
       "官方本期配息組成公告列示賣出選擇權權利金占預估來源 100%；此比例不是實際權利金收入金額，也不是選擇權淨利。",
-      "12/04 至 12/09 報酬期間沒有除息事件，簡化價格報酬與配息調整報酬均為 -8.15%；不等同正式含息再投資總報酬。"
+      "12/04 至 12/09 報酬期間沒有除息事件，簡化價格報酬與配息調整報酬均為 -8.15%；不等同正式含息再投資總報酬。",
+      "截至 2026-12-10 未查得新的配息公告；最近一期仍為 12/02 除息 0.138 元、預定 12/29 發放。"
     ]
   },
   "options": {
@@ -113,35 +223,97 @@
   "holdings": {
     "as_of": "2026-12-08",
     "top10": [
-      {"name":"台灣積體電路製造","weight_pct":9.26},
-      {"name":"台光電子材料","weight_pct":7.17},
-      {"name":"聯發科技","weight_pct":6.87},
-      {"name":"奇鋐科技","weight_pct":5.92},
-      {"name":"健策精密工業","weight_pct":4.24},
-      {"name":"旺矽科技","weight_pct":3.84},
-      {"name":"日月光投資控股","weight_pct":3.54},
-      {"name":"智邦科技","weight_pct":3.04},
-      {"name":"南亞塑膠工業","weight_pct":2.87},
-      {"name":"創意電子","weight_pct":2.72}
+      {
+        "name": "台灣積體電路製造",
+        "weight_pct": 9.26
+      },
+      {
+        "name": "台光電子材料",
+        "weight_pct": 7.17
+      },
+      {
+        "name": "聯發科技",
+        "weight_pct": 6.87
+      },
+      {
+        "name": "奇鋐科技",
+        "weight_pct": 5.92
+      },
+      {
+        "name": "健策精密工業",
+        "weight_pct": 4.24
+      },
+      {
+        "name": "旺矽科技",
+        "weight_pct": 3.84
+      },
+      {
+        "name": "日月光投資控股",
+        "weight_pct": 3.54
+      },
+      {
+        "name": "智邦科技",
+        "weight_pct": 3.04
+      },
+      {
+        "name": "南亞塑膠工業",
+        "weight_pct": 2.87
+      },
+      {
+        "name": "創意電子",
+        "weight_pct": 2.72
+      }
     ],
     "sector_allocation": [
-      {"name":"半導體","weight_pct":32.42},
-      {"name":"電子零組件","weight_pct":22.63},
-      {"name":"電腦及週邊","weight_pct":8.58},
-      {"name":"金融保險","weight_pct":3.59},
-      {"name":"通信網路","weight_pct":3.55},
-      {"name":"塑膠","weight_pct":3.52},
-      {"name":"其他電子","weight_pct":2.57},
-      {"name":"電機機械","weight_pct":2.45},
-      {"name":"光電","weight_pct":1.00},
-      {"name":"生技醫療","weight_pct":0.74},
-      {"name":"其他","weight_pct":0.11}
+      {
+        "name": "半導體",
+        "weight_pct": 32.42
+      },
+      {
+        "name": "電子零組件",
+        "weight_pct": 22.63
+      },
+      {
+        "name": "電腦及週邊",
+        "weight_pct": 8.58
+      },
+      {
+        "name": "金融保險",
+        "weight_pct": 3.59
+      },
+      {
+        "name": "通信網路",
+        "weight_pct": 3.55
+      },
+      {
+        "name": "塑膠",
+        "weight_pct": 3.52
+      },
+      {
+        "name": "其他電子",
+        "weight_pct": 2.57
+      },
+      {
+        "name": "電機機械",
+        "weight_pct": 2.45
+      },
+      {
+        "name": "光電",
+        "weight_pct": 1
+      },
+      {
+        "name": "生技醫療",
+        "weight_pct": 0.74
+      },
+      {
+        "name": "其他",
+        "weight_pct": 0.11
+      }
     ],
-    "note": "以上為 Pocket 第三方彙整，資料日期 2026-12-08，並非本次已核實的投信官方完整持倉檔；股票資產 81.16%、現金及其他 18.84%。"
+    "note": "仍採 Pocket 第三方彙整，資料日期 2026-12-08；本次未取得 12/10 更新的完整持股檔，不能視為 12/10 持倉。"
   },
   "data_quality": {
     "missing_fields": [
-      "最新官方基金規模及其明確基準日",
       "基金實際賣出買權口數、到期日、履約價與 Delta",
       "Delta 調整後選擇權名目曝險及 NAV 比率",
       "選擇權實際權利金收入與選擇權淨損益",
@@ -151,7 +323,8 @@
     ],
     "stale_fields": [
       "配息資料最近一期公告為 2026-12-02，非 12-09 新公告",
-      "持股與產業配置為第三方 2026-12-08 資料"
+      "持股與產業配置為第三方 2026-12-08 資料",
+      "持股與產業配置仍為第三方 2026-12-08 資料，非 12/10 最新持倉"
     ],
     "warnings": [
       "本報告為部分資料版；空值代表未取得，不代表數值為零。",
@@ -160,7 +333,11 @@
       "12/09 00406A 成交股數 528,921,566 股、成交金額 3,404,966,346 元，採 TWSE 官方資料；成交量 lots 為股數除以 1,000。",
       "資金流僅找到 Wantgoo 申購買回淨單位數摘要：12/09 顯示 0；第三方資料非完整官方資金流，不據此推論投資人淨流入/流出。",
       "基金規模本次未取得具明確日期且可核對的官方數字，因此 snapshot.aum_twd 設為 null，不沿用舊值。",
-      "策略建議屬風險控管情境，不保證價格支撐有效；若 6.37 元收盤失守，原進場條件失效。"
+      "策略建議屬風險控管情境，不保證價格支撐有效；若 6.37 元收盤失守，原進場條件失效。",
+      "2026-12-10 00406A 收盤 6.56 元（+2.18%）、淨值 6.54 元（+1.71%）、折溢價 +0.31%；成交量 486,433 張、成交值約 32.12 億元（Yahoo 股市行情摘要）。",
+      "MoneyDJ 基本資料頁列示 ETF 規模 183,069.76 百萬元，日期 2026-12-10；此為第三方彙整，非本次核實的投信原始規模檔。",
+      "12/04 至 12/10 價格報酬：00406A 6.99→6.56 約 -6.15%；0050 96.40→91.10 約 -5.50%，00406A 落後約 0.65 個百分點。",
+      "12/10 當日反彈不能視為趨勢反轉；第三方歷史資料顯示近 20 日及 60 日仍在下跌，短中期均線仍有壓力。"
     ]
   },
   "sources": [
@@ -234,6 +411,42 @@
       "source_published_at": null,
       "retrieved_at": "2026-12-10T08:34:35+08:00",
       "data_as_of": null,
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "MoneyDJ 00406A 淨值及折溢價",
+      "url": "https://www.moneydj.com/etf/x/basic/basic0003.xdjhtm?etfid=00406A.TW",
+      "data_type": "每日市價、淨值、折溢價",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-11T08:23:47+08:00",
+      "data_as_of": "2026-12-10",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "MoneyDJ 00406A 基本資料與規模",
+      "url": "https://www.moneydj.com/etf/x/basic/basic0004.xdjhtm?etfid=00406a.tw",
+      "data_type": "ETF 規模與成交量彙整（第三方）",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-11T08:23:47+08:00",
+      "data_as_of": "2026-12-10",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "Yahoo 股市 00406A 行情",
+      "url": "https://tw.stock.yahoo.com/quote/00406A.TW",
+      "data_type": "收盤、成交量、成交值及日內行情（第三方行情）",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-11T08:23:47+08:00",
+      "data_as_of": "2026-12-10",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "name": "MoneyDJ 0050 淨值及折溢價",
+      "url": "https://www.moneydj.com/ETF/X/Basic/basic0003.xdjhtm?etfid=0050.TW",
+      "data_type": "0050 基準收盤與報酬比較",
+      "source_published_at": null,
+      "retrieved_at": "2026-12-11T08:23:47+08:00",
+      "data_as_of": "2026-12-10",
       "timezone": "Asia/Taipei"
     }
   ]
