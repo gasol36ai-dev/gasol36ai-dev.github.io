@@ -101,6 +101,33 @@ FORMULA_LINE_EXCLUDE = re.compile(
 
 OVERRIDE_RE = re.compile(r"<!--\s*nda-ok\s*:\s*(\S.*?)\s*-->\s*$")
 
+# ── 公開資料自動放行（2026-12-11 新增；原因：00406A 日報誤攔）──
+#   下列命中是公開市場資料，不是個人持倉／家族基金。規則本身是啟發式，
+#   須以行內明確的公開來源標記來區分。放行條件寫死在程式裡，不吃註解，
+#   且只對「命中文字＋來源標記同時出現」的那一行生效；其他命中一律照攔。
+#   1. 「持倉明細」＋「官方策略資料揭露」：講的是上市 ETF 官方策略揭露
+#      未取得持倉資料，不是使用者的家族基金持倉。
+#   2. 千分位金額＋「採 TWSE 官方資料」：上市 ETF 當日成交金額（TWSE
+#      官方數據），不是個人持倉市值。
+#   格式：(規則標籤, 命中文字為 None 表示不限, 行內必須出現的來源標記)
+AUTO_EXEMPT = [
+    ("家族基金操作策略字樣", "持倉明細", "官方策略資料揭露"),
+    ("千分位金額（疑似持倉市值）", None, "採 TWSE 官方資料"),
+]
+
+
+def is_auto_exempt(label: str, hit: str, line: str) -> bool:
+    """公開資料自動放行判定。只放行上述兩種「命中＋來源標記」同時成立的情況。"""
+    for rule_label, want_hit, marker in AUTO_EXEMPT:
+        if label != rule_label:
+            continue
+        if want_hit is not None and hit != want_hit:
+            continue
+        if marker in line:
+            return True
+    return False
+
+
 # ── C 級：提醒（不攔阻，只印出）────────────────────────────
 WARN_RULES = [
     (r"\b(CTE|良率|yield|載板|基板|封裝|製程|參數)\b", "製程／封裝相關字樣，請自行確認是否為公開資訊"),
@@ -151,6 +178,8 @@ def scan_text(rel, text, findings):
                 # 檔名黑名單與全大寫 CONFIDENTIAL 標記一律不可放行。
                 if OVERRIDE_RE.search(line):
                     findings.append(("OVERRIDE", rel, i, label, m.group(0), line.strip()[:100]))
+                elif is_auto_exempt(label, m.group(0), line):
+                    findings.append(("OVERRIDE", rel, i, label + "（自動放行：公開資料）", m.group(0), line.strip()[:100]))
                 else:
                     findings.append(("BLOCK", rel, i, label, m.group(0), line.strip()[:100]))
 
