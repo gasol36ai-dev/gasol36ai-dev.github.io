@@ -46,6 +46,14 @@ draft: false         # true = 不輸出到站台
 
 首次需在 repo 的 **Settings → Pages → Source** 選 **GitHub Actions**。
 
+### 發布時間戳（published_at）
+
+`public/**/data/latest.json` 的 `report.published_at` 不得為 `null`，否則公開頁頁尾會顯示「尚未提供」。
+
+- 部署時由 `scripts/stamp_published.py` 自動補寫（只補 null，已有值不動），CI 在 `pnpm build` 後對 `dist` 執行。
+- 本機提交前亦可手動執行：`python3 scripts/stamp_published.py`（加 `--check` 只檢查）。
+- 頁首期間與資料截止日一律由 `latest.json` 的 `report.period_start` / `period_end` / `data_as_of` 動態帶出，不在 HTML 寫死日期。
+
 ## 目錄
 
 ```

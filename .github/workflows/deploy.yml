@@ -42,6 +42,11 @@ jobs:
       - name: Build site
         run: pnpm build
 
+      # ── 發布時間戳：latest.json 的 report.published_at 不得為 null ──
+      # 在 dist 上補寫（不影響 repo 內檔案），確保公開頁讀到非 null 發布時間。
+      - name: Stamp published_at
+        run: python3 scripts/stamp_published.py dist
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

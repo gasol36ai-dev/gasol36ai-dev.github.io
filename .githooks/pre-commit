@@ -30,4 +30,17 @@ if [ $RC -ne 0 ]; then
   exit 1
 fi
 
+# ── 發布時間戳：data/latest.json 的 published_at 不得為 null ──
+# 只補 null，不覆寫既有值；改完重新暫存，確保提交內容就是公開內容。
+DATA_FILES=$(echo "$FILES" | grep -E 'data/latest\.json$' || true)
+if [ -n "$DATA_FILES" ]; then
+  echo "── 發布時間戳（published_at）──"
+  python3 "$(git rev-parse --show-toplevel)/scripts/stamp_published.py" $DATA_FILES
+  if [ $? -ne 0 ]; then
+    echo "⛔ published_at 無法寫入，提交已中止。"
+    exit 1
+  fi
+  git add $DATA_FILES
+fi
+
 exit 0

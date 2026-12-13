@@ -26,10 +26,10 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
 <body>
 <main>
 <header class="top">
- <div><div class="eyebrow">TAIWAN ETF RESEARCH · WEEKLY</div><h1>00406A 圖表型週報</h1><div class="muted">主動中信台灣收益 ETF｜2026/11/30–12/04 週報</div></div>
+ <div><div class="eyebrow">TAIWAN ETF RESEARCH · WEEKLY</div><h1>00406A 圖表型週報</h1><div class="muted" id="hdr-period" data-fallback="主動中信台灣收益 ETF｜期間載入中">主動中信台灣收益 ETF｜期間載入中</div></div>
  <div><span class="pill" id="status">部分資料版｜行情已載入</span></div>
 </header>
-<div class="notice" style="margin-top:18px">報告期間：2026/11/30–12/04｜資料截止：2026/12/04。市價、淨值、配息與成交量已載入；含息長期績效、選擇權曝險及完整持倉資料尚未取得，空白不代表數值為零。</div>
+<div class="notice" style="margin-top:18px"><span id="notice-period">報告期間：載入中</span>｜<span id="notice-asof">資料截止：載入中</span>。市價、淨值、配息與成交量已載入；含息長期績效、選擇權曝險及完整持倉資料尚未取得，空白不代表數值為零。</div>
 <div class="grid">
  <div class="card kpi"><div class="label">最新市價</div><div class="value" id="price">—</div><div class="unit">TWD</div></div>
  <div class="card kpi"><div class="label">最新淨值</div><div class="value" id="nav">—</div><div class="unit">TWD</div></div>
@@ -136,6 +136,15 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
   const distEl=document.getElementById('distribution-chart');
   if(distEl&&dr.series?.length){const mx=Math.max(...dr.series.map(x=>x.amount_per_unit));distEl.innerHTML='<div style="width:100%"><strong>歷次每單位配息（元）</strong>'+dr.series.map(x=>'<div style="display:grid;grid-template-columns:82px 1fr 48px;gap:8px;align-items:center;margin:8px 0;font-size:12px"><span>'+x.ex_dividend_date.slice(5)+'</span><div style="background:#e8edf5;border-radius:6px;height:12px;overflow:hidden"><div style="height:12px;width:'+(x.amount_per_unit/mx*100)+'%;background:#d58a24"></div></div><b>'+x.amount_per_unit.toFixed(3)+'</b></div>').join('')+'</div>';}
   const report=d.report||{};
+  const dstr=v=>{if(!v)return '';const s=String(v).slice(0,10);const q=s.split('-');return q.length===3?q[0]+'/'+q[1]+'/'+q[2]:s;};
+  const pStart=dstr(report.period_start),pEnd=dstr(report.period_end),dAsOf=dstr(report.data_as_of);
+  const etfName='主動中信台灣收益 ETF';
+  const hdrEl=document.getElementById('hdr-period'),nPeriod=document.getElementById('notice-period'),nAsOf=document.getElementById('notice-asof');
+  if(pStart&&pEnd){
+   if(hdrEl){hdrEl.textContent=etfName+'｜'+pStart+'–'+pEnd+' 週報';hdrEl.dataset.fallback=hdrEl.textContent;}
+   if(nPeriod)nPeriod.textContent='報告期間：'+pStart+'–'+pEnd;
+  }
+  if(dAsOf&&nAsOf)nAsOf.textContent='資料截止：'+dAsOf;
   const stamp=v=>v?new Date(v).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'尚未提供';
   document.getElementById('updated').textContent='資料基準日：'+stamp(report.data_as_of)+'｜報告產生：'+stamp(report.generated_at)+'｜發布：'+stamp(report.published_at);
   const src=(d.sources||[]).map(x=>x.name+'：資料日期 '+stamp(x.data_as_of)+'；來源發布 '+stamp(x.source_published_at)+'；抓取 '+stamp(x.retrieved_at));
