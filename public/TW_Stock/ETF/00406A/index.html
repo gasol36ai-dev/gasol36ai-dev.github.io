@@ -75,7 +75,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
 <section class="card">
  <h2>05｜數據核對與資料品質</h2>
  <table><thead><tr><th>欄位</th><th>目前狀態</th><th>說明</th></tr></thead><tbody>
- <tr><td>行情／淨值</td><td>已載入</td><td>截至 2026/12/04</td></tr>
+ <tr><td>行情／淨值</td><td>已載入</td><td>截至 <span id="verify-asof" data-fallback="載入中">載入中</span></td></tr>
  <tr><td>含息報酬</td><td>待接通</td><td>需說明配息再投入假設</td></tr>
  <tr><td>配息紀錄</td><td>已載入</td><td>12/02 除息，每單位 0.138 元；來源組成仍待補</td></tr>
  <tr><td>選擇權曝險</td><td>缺資料</td><td>尚無可驗證的 Delta 調整後名目曝險</td></tr>
@@ -126,7 +126,10 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
   ],'元');
   const dr=d.distribution||{};
   const rEl=document.getElementById('return-chart');
-  if(rEl){rEl.innerHTML='<div><strong>本週報酬口徑</strong><div style="font-size:26px;font-weight:750;color:#b34a42">價格 -0.71%</div><div>含本週現金配息簡化調整 +1.25%</div><small>不等同正式含息再投入總報酬</small></div>';}
+  const snap=d.snapshot||{};
+  const pct=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+'%':null;};
+  const wp=pct(snap.weekly_price_return_pct),wa=pct(snap.weekly_distribution_adjusted_simple_return_pct);
+  if(rEl){rEl.innerHTML='<div><strong>本週報酬口徑</strong><div style="font-size:26px;font-weight:750;color:'+(wp?(Number(snap.weekly_price_return_pct)<0?'#b34a42':'#15966a'):'#687386')+'">價格 '+(wp??'未取得（資料檔無此欄位）')+'</div><div>含本週現金配息簡化調整 '+(wa??'未取得（資料檔無此欄位）')+'</div><small>不等同正式含息再投入總報酬</small></div>';}
   const vol=p.volume_lots||[];
   const vEl=document.getElementById('volume-chart');
   if(vEl&&vol.length){const maxV=Math.max(...vol.map(x=>x.value));vEl.innerHTML='<div style="width:100%"><strong>每日成交量（張）</strong><div style="display:flex;align-items:end;gap:10px;height:140px;padding:8px 4px">'+vol.map(x=>'<div style="flex:1;text-align:center"><div style="background:#6b8edc;height:'+Math.round(x.value/maxV*105)+'px;border-radius:5px 5px 0 0"></div><small>'+x.date.slice(5)+'</small><div style="font-size:10px">'+Math.round(x.value/1000)+'k</div></div>').join('')+'</div></div>';}
@@ -145,9 +148,12 @@ footer{margin-top:28px;color:var(--muted);font-size:12px}.links a{color:var(--bl
    if(nPeriod)nPeriod.textContent='報告期間：'+pStart+'–'+pEnd;
   }
   if(dAsOf&&nAsOf)nAsOf.textContent='資料截止：'+dAsOf;
+  const vAsOf=document.getElementById('verify-asof');
+  if(vAsOf)vAsOf.textContent=dAsOf||'尚未提供';
   const stamp=v=>v?new Date(v).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'尚未提供';
-  document.getElementById('updated').textContent='資料基準日：'+stamp(report.data_as_of)+'｜報告產生：'+stamp(report.generated_at)+'｜發布：'+stamp(report.published_at);
-  const src=(d.sources||[]).map(x=>x.name+'：資料日期 '+stamp(x.data_as_of)+'；來源發布 '+stamp(x.source_published_at)+'；抓取 '+stamp(x.retrieved_at));
+  const stampDate=v=>{if(!v)return '尚未提供';const s=String(v).slice(0,10).split('-');return s.length===3?s[0]+'/'+s[1]+'/'+s[2]:String(v);};
+  document.getElementById('updated').textContent='資料基準日：'+stampDate(report.data_as_of)+'｜資料時間（報告產生）：'+stamp(report.generated_at)+'｜發布：'+stamp(report.published_at)+'（'+(report.timezone||'Asia/Taipei')+'）';
+  const src=(d.sources||[]).map(x=>x.name+'：資料日期 '+stampDate(x.data_as_of)+'；來源發布 '+stamp(x.source_published_at)+'；抓取 '+stamp(x.retrieved_at));
   document.getElementById('source-times').textContent=src.length?'來源時間：'+src.join('；'):'來源更新時間：尚未提供';
   if(d.status==='published'){document.getElementById('status').textContent='已發布資料';}
  }catch(e){document.getElementById('status').textContent='資料讀取失敗';}
